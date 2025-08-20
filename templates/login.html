@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - SyncFit</title>
+</head>
+<body>
+    <h2>Login SyncFit</h2>
+    <form method="post">
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br>
+        <label>Senha:</label><br>
+        <input type="password" name="password" required><br>
+        <label>Perfil:</label><br>
+        <select name="role">
+            <option value="aluno">Aluno</option>
+            <option value="professor">Professor</option>
+        </select><br><br>
+        <button type="submit">Entrar</button>
+    </form>
+</body>
+</html>
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('login'))

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - SyncFit</title>
+</head>
+<body>
+    <h2>Olá, {{ user }}!</h2>
+    <p>Você está logado como {{ role }}.</p>
+    <p><a href="/logout">Sair</a></p>
+</body>
+</html>
+
+@app.route('/dashboard')
+def dashboard():
+    if 'email' not in session:
+        return redirect(url_for('login'))
+
+    return render_template('dashboard.html', email=session['email'], role=session['role'])

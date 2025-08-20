@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>SyncFit - Início</title>
+</head>
+<body>
+    <h1>Bem-vindo ao SyncFit</h1>
+    <p><a href="/login">Entrar</a></p>
+</body>
+
+</html>
+@app.route('/')
+def index():
+    return redirect(url_for('login'))
