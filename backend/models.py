@@ -1,14 +1,13 @@
-from sqlalchemy import Column, Integer, String, Float, Date
-from database import Base
+from sqlalchemy import Column, Integer, String
+from backend.database import Base
 
 
-class Aluno(Base):
-    __tablename__ = "alunos"
+class Personal(Base):
+    __tablename__ = "personais"
 
     id = Column(Integer, primary_key=True, index=True)
-    nome = Column(String(100), nullable=False)
-    data_nascimento = Column(Date)
-    telefone = Column(String(20))
-    email = Column(String(100))
-    peso = Column(Float)
-    altura = Column(Float)
+    nome = Column(String, nullable=False)
+    email = Column(String, unique=True, index=True, nullable=False)
+    senha = Column(String, nullable=False)
+    telefone = Column(String)
+    cref = Column(String, unique=True)
