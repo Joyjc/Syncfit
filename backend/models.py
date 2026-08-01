@@ -11,3 +11,4 @@ class Personal(Base):
     senha = Column(String, nullable=False)
     telefone = Column(String)
     cref = Column(String, unique=True)
+
