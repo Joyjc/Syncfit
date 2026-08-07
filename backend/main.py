@@ -2,9 +2,15 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.database import engine, Base
-from backend.routers import personais, auth
-
-
+from backend.routers import (
+    personais,
+    auth,
+    alunos,
+    sugestoes,
+    exercicios,
+    treinos,
+    financeiro,
+)
 Base.metadata.create_all(bind=engine)
 
 
@@ -37,3 +43,8 @@ def inicio():
 
 app.include_router(personais.router)
 app.include_router(auth.router)
+app.include_router(alunos.router)
+app.include_router(sugestoes.router)
+app.include_router(exercicios.router)
+app.include_router(treinos.router)
+app.include_router(financeiro.router)

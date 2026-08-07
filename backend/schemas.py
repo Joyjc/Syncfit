@@ -1,22 +1,23 @@
-from pydantic_import BaseModel
+from typing import Optional
+from pydantic import BaseModel, ConfigDict
 
-from pydantic import BaseModel
 
-
-class PersonalCreate(BaseModel):
+class AlunoCreate(BaseModel):
     nome: str
-    email: str
-    senha: str
-    telefone: str | None = None
-    cref: str | None = None
+    cpf: str
+    nascimento: Optional[str] = None
+    telefone: Optional[str] = None
+    email: Optional[str] = None
+    endereco: Optional[str] = None
+    objetivo: Optional[str] = None
+    matricula: Optional[str] = None
+    altura: Optional[float] = None
+    peso: Optional[float] = None
+    personal_id: int
 
 
-class PersonalResponse(BaseModel):
+class AlunoResponse(AlunoCreate):
     id: int
-    nome: str
-    email: str
-    telefone: str | None = None
-    cref: str | None = None
+    imc: Optional[float] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

@@ -1,35 +1,125 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-    <title>SyncFit Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SyncFit</title>
+
     <link rel="stylesheet" href="login.css">
 </head>
 
 <body>
 
-<div class="login-box">
+    <main class="login-container">
 
-    <h1>💪 SyncFit</h1>
+        <section class="apresentacao">
 
-    <h2>Entrar</h2>
+            <div class="marca">
+                <div class="marca-icone">S</div>
+                <span>SyncFit</span>
+            </div>
 
-    <input id="email" placeholder="Email">
+            <div class="apresentacao-conteudo">
+                <span class="etiqueta">GESTÃO PARA PERSONAL TRAINERS</span>
 
-    <input id="senha" type="password" placeholder="Senha">
+                <h1>Organize seus alunos e acompanhe cada evolução.</h1>
 
-    <button onclick="login()">
-        Entrar
-    </button>
+                <p>
+                    Gerencie fichas, treinos, avaliações, presenças e pagamentos
+                    em um único lugar.
+                </p>
 
-    <p id="mensagem"></p>
+                <div class="recursos">
 
-</div>
+                    <div class="recurso">
+                        <span>✓</span>
+                        Cadastro completo dos alunos
+                    </div>
 
+                    <div class="recurso">
+                        <span>✓</span>
+                        Treinos personalizados
+                    </div>
 
-<script src="login.js"></script>
+                    <div class="recurso">
+                        <span>✓</span>
+                        Controle financeiro e de presença
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="apresentacao-rodape">
+                SyncFit — Gestão simples, resultados consistentes.
+            </p>
+
+        </section>
+
+        <section class="area-login">
+
+            <div class="login-box">
+
+                <div class="titulo-mobile">
+                    <div class="marca-icone">S</div>
+                    <span>SyncFit</span>
+                </div>
+
+                <div class="login-cabecalho">
+                    <span class="boas-vindas">BEM-VINDO DE VOLTA</span>
+                    <h2>Acesse sua conta</h2>
+                    <p>Entre com os dados cadastrados no SyncFit.</p>
+                </div>
+
+                <form id="form-login">
+
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+
+                        <input
+                            id="email"
+                            type="email"
+                            placeholder="seuemail@exemplo.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <div class="senha-cabecalho">
+                            <label for="senha">Senha</label>
+                            <a href="#" class="esqueci-senha">Esqueceu a senha?</a>
+                        </div>
+
+                        <input
+                            id="senha"
+                            type="password"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit">
+                        Entrar no SyncFit
+                    </button>
+
+                    <p id="mensagem" aria-live="polite"></p>
+
+                </form>
+
+                <p class="suporte">
+                    Precisa de ajuda?
+                    <a href="#">Fale com o suporte</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="login.js"></script>
 
 </body>
-
 </html>

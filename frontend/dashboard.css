@@ -1416,3 +1416,54 @@ button {
         gap: 0;
     }
 }
+
+.student-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+}
+
+.student-item:hover,
+.student-item.active {
+    background: #f5f7fd;
+}
+
+.student-item.active {
+    box-shadow: inset 3px 0 #5275df;
+}
+
+.student-copy {
+    display: block;
+    flex: 1;
+    min-width: 0;
+}
+
+.student-copy strong,
+.student-copy small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.student-copy strong {
+    color: #334056;
+    font-size: 11px;
+}
+
+.student-copy small {
+    margin-top: 4px;
+    color: #9aa5b7;
+    font-size: 9px;
+}
+
+.student-arrow {
+    color: #b7c0ce;
+    font-size: 19px;
+}

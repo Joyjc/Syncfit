@@ -57,3 +57,29 @@ def deletar_personal(db: Session, personal_id: int):
     db.commit()
 
     return personal
+
+from backend import models
+
+
+def criar_aluno(db, aluno):
+    dados = aluno.dict()
+
+    altura = dados.get("altura")
+    peso = dados.get("peso")
+
+    if altura and peso and altura > 0:
+        dados["imc"] = round(peso / (altura * altura), 2)
+
+    novo_aluno = models.Aluno(**dados)
+
+    db.add(novo_aluno)
+    db.commit()
+    db.refresh(novo_aluno)
+
+    return novo_aluno
+
+
+def listar_alunos(db, personal_id):
+    return db.query(models.Aluno).filter(
+        models.Aluno.personal_id == personal_id
+    ).all()
