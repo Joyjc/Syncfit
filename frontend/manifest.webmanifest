@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "SyncFit - Gestão para Personal Trainers",
+  "short_name": "SyncFit",
+  "description": "Gestão de alunos, treinos e financeiro para personal trainers.",
+  "lang": "pt-BR",
+  "start_url": "./login.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6fb",
+  "theme_color": "#172554",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
