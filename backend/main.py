@@ -55,16 +55,16 @@ def criar_treino(dados: schemas.TreinoCreate, db: Session = Depends(get_db), per
 
 @app.get("/financeiro", response_model=list[schemas.LancamentoResponse], tags=["Financeiro"])
 def listar_lancamentos(db: Session = Depends(get_db), personal: Personal = Depends(get_current_personal)):
-    return db.query(LancamentoFinanceiro).outerjoin(Aluno).filter((LancamentoFinanceiro.aluno_id == None) | (Aluno.personal_id == personal.id)).order_by(LancamentoFinanceiro.criado_em.desc()).all()
+    return db.query(LancamentoFinanceiro).filter(LancamentoFinanceiro.personal_id == personal.id).order_by(LancamentoFinanceiro.criado_em.desc()).all()
 
 @app.post("/financeiro", response_model=schemas.LancamentoResponse, status_code=201, tags=["Financeiro"])
 def criar_lancamento(dados: schemas.LancamentoCreate, db: Session = Depends(get_db), personal: Personal = Depends(get_current_personal)):
     if dados.aluno_id is not None and not db.query(Aluno).filter(Aluno.id == dados.aluno_id, Aluno.personal_id == personal.id).first(): raise HTTPException(404, "Aluno não encontrado")
-    lancamento = LancamentoFinanceiro(**dados.model_dump()); db.add(lancamento); db.commit(); db.refresh(lancamento); return lancamento
+    lancamento = LancamentoFinanceiro(**dados.model_dump(), personal_id=personal.id); db.add(lancamento); db.commit(); db.refresh(lancamento); return lancamento
 
 @app.patch("/financeiro/{lancamento_id}/status", response_model=schemas.LancamentoResponse, tags=["Financeiro"])
 def atualizar_status_financeiro(lancamento_id: int, status: str, db: Session = Depends(get_db), personal: Personal = Depends(get_current_personal)):
     if status not in ("pendente", "pago", "cancelado"): raise HTTPException(422, "Status inválido")
-    lancamento = db.query(LancamentoFinanceiro).outerjoin(Aluno).filter(LancamentoFinanceiro.id == lancamento_id, (LancamentoFinanceiro.aluno_id == None) | (Aluno.personal_id == personal.id)).first()
+    lancamento = db.query(LancamentoFinanceiro).filter(LancamentoFinanceiro.id == lancamento_id, LancamentoFinanceiro.personal_id == personal.id).first()
     if not lancamento: raise HTTPException(404, "Lançamento não encontrado")
     lancamento.status = status; db.commit(); db.refresh(lancamento); return lancamento
