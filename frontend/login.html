@@ -1,35 +1,3 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-    <title>SyncFit Login</title>
-    <link rel="stylesheet" href="login.css">
-</head>
-
-<body>
-
-<div class="login-box">
-
-    <h1>💪 SyncFit</h1>
-
-    <h2>Entrar</h2>
-
-    <input id="email" placeholder="Email">
-
-    <input id="senha" type="password" placeholder="Senha">
-
-    <button onclick="login()">
-        Entrar
-    </button>
-
-    <p id="mensagem"></p>
-
-</div>
-
-
-<script src="login.js"></script>
-
-</body>
-
-</html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SyncFit | Entrar</title><link rel="stylesheet" href="login.css"></head>
+<body><main class="login-box"><h1>💪 SyncFit</h1><h2>Entrar</h2><form id="form-login"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required placeholder="seu@email.com"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required placeholder="Sua senha"><button type="submit">Entrar</button><p id="mensagem" role="status"></p></form></main><script src="login.js"></script></body></html>

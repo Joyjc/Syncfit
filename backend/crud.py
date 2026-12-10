@@ -1,59 +1,24 @@
 from sqlalchemy.orm import Session
-
 from backend import models, schemas
+from backend.security import hash_password
 
-
-def criar_personal(db: Session, personal: schemas.PersonalCreate):
-    novo_personal = models.Personal(
-        nome=personal.nome,
-        email=personal.email,
-        senha=personal.senha,
-        telefone=personal.telefone,
-        cref=personal.cref
-    )
-
-    db.add(novo_personal)
-    db.commit()
-    db.refresh(novo_personal)
-
-    return novo_personal
-
-
-def listar_personais(db: Session):
-    return db.query(models.Personal).all()
-
-
-def buscar_personal(db: Session, personal_id: int):
-    return db.query(models.Personal).filter(
-        models.Personal.id == personal_id
-    ).first()
-
-
-def atualizar_personal(db: Session, personal_id: int, dados: schemas.PersonalCreate):
-    personal = buscar_personal(db, personal_id)
-
-    if not personal:
-        return None
-
-    personal.nome = dados.nome
-    personal.email = dados.email
-    personal.senha = dados.senha
-    personal.telefone = dados.telefone
-    personal.cref = dados.cref
-
+def criar_personal(db: Session, dados: schemas.PersonalCreate):
+    personal = models.Personal(nome=dados.nome, email=dados.email.lower(), senha_hash=hash_password(dados.senha), telefone=dados.telefone, cref=dados.cref)
+    db.add(personal)
     db.commit()
     db.refresh(personal)
-
     return personal
 
+def listar_personais(db: Session):
+    return db.query(models.Personal).order_by(models.Personal.nome).all()
 
-def deletar_personal(db: Session, personal_id: int):
-    personal = buscar_personal(db, personal_id)
+def criar_aluno(db: Session, personal_id: int, dados: schemas.AlunoCreate):
+    aluno = models.Aluno(**dados.model_dump(), personal_id=personal_id)
+    db.add(aluno); db.commit(); db.refresh(aluno)
+    return aluno
 
-    if not personal:
-        return None
+def listar_alunos(db: Session, personal_id: int):
+    return db.query(models.Aluno).filter(models.Aluno.personal_id == personal_id).order_by(models.Aluno.nome).all()
 
-    db.delete(personal)
-    db.commit()
-
-    return personal
+def buscar_aluno(db: Session, personal_id: int, aluno_id: int):
+    return db.query(models.Aluno).filter(models.Aluno.id == aluno_id, models.Aluno.personal_id == personal_id).first()
