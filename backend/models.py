@@ -12,6 +12,7 @@ class Personal(Base):
     telefone = Column(String(30))
     cref = Column(String(40), unique=True, nullable=True)
     alunos = relationship("Aluno", back_populates="personal", cascade="all, delete-orphan")
+    lancamentos = relationship("LancamentoFinanceiro", back_populates="personal", cascade="all, delete-orphan")
 
 class Aluno(Base):
     __tablename__ = "alunos"
@@ -42,6 +43,7 @@ class Treino(Base):
 class LancamentoFinanceiro(Base):
     __tablename__ = "lancamentos_financeiros"
     id = Column(Integer, primary_key=True, index=True)
+    personal_id = Column(Integer, ForeignKey("personais.id"), nullable=False, index=True)
     aluno_id = Column(Integer, ForeignKey("alunos.id"), nullable=True, index=True)
     descricao = Column(String(180), nullable=False)
     tipo = Column(String(20), nullable=False)
@@ -50,3 +52,4 @@ class LancamentoFinanceiro(Base):
     status = Column(String(20), default="pendente", nullable=False)
     criado_em = Column(DateTime, default=datetime.utcnow, nullable=False)
     aluno = relationship("Aluno", back_populates="lancamentos")
+    personal = relationship("Personal", back_populates="lancamentos")
