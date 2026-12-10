@@ -15,7 +15,7 @@ function setMode(value) {
   $("password").autocomplete = value ? "new-password" : "current-password";
   $("message").textContent = "";
 }
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => {\n  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   localStorage.removeItem("syncfit_token");
   $("switch-mode").addEventListener("click", () => setMode(!registering));
   $("access-form").addEventListener("submit", async event => {
